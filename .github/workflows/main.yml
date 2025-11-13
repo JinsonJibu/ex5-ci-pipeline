@@ -1,0 +1,33 @@
+name: Docker Build & Push
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: beereddy2004/demo:latest
+
+          #Log in to Docker Hub.
+          #Go to Account Settings > Security.
+          #Click "New Access Token".
+          #Give it a name (like github-actions) and click Create.
+          #COPY THE TOKEN. You will never see it again.
+          #Create a GitHub Repository
+         #Add Secrets to Your GitHub Repository
+          #In your new GitHub repository, go to Settings > Secrets and variables > Actions.
+          #Click "New repository secret" and add two secrets:
+           #Secret 1:
+            #Name: DOCKERHUB_USERNAME
+            #Secret 2:
+              #  Name: DOCKERHUB_TOKEN
